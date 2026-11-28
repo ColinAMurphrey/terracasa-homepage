@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050607" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Terracasa // Restricted</title>
+  <meta name="description" content="A restricted place on the Terracasa network." />
+  <style>
+    :root { --ink:#e1e8e5; --ash:#8f9995; --void:#050607; --slate:#0c1011; --line:rgba(211,240,229,.13); --acid:#b6ff67; --alert:#ff4058; }
+    * { box-sizing:border-box; }
+    html,body { width:100%; min-height:100%; margin:0; overflow:hidden; background:var(--void); color:var(--ink); }
+    body { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .noise, .scanlines, .vignette { position:fixed; inset:0; pointer-events:none; }
+    .noise { opacity:.085; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E"); mix-blend-mode:screen; }
+    .scanlines { opacity:.22; background:repeating-linear-gradient(0deg, transparent 0 2px, rgba(172,255,142,.035) 3px, transparent 4px); }
+    .vignette { background:radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,.65) 100%); }
+    .grid { position:fixed; inset:-15%; background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:72px 72px; transform:perspective(470px) rotateX(58deg) translateY(18%); transform-origin:center bottom; opacity:.27; }
+    main { min-height:100dvh; display:grid; place-items:center; padding:32px; position:relative; }
+    .terminal { width:min(900px,100%); position:relative; padding:clamp(28px,5vw,68px); border:1px solid var(--line); background:rgba(8,12,12,.77); box-shadow:0 0 0 1px rgba(0,0,0,.7), 0 28px 100px rgba(0,0,0,.75), inset 0 0 80px rgba(85,255,142,.025); }
+    .terminal::before { content:""; position:absolute; inset:7px; border:1px solid rgba(182,255,103,.07); pointer-events:none; }
+    .terminal::after { content:""; position:absolute; top:-1px; left:6%; width:26%; height:1px; background:var(--acid); box-shadow:0 0 18px var(--acid); }
+    .status { display:flex; align-items:center; justify-content:space-between; gap:15px; color:var(--ash); font-size:11px; letter-spacing:.13em; text-transform:uppercase; }
+    .led { display:inline-block; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--alert); box-shadow:0 0 13px var(--alert); animation:pulse 1.5s steps(2,end) infinite; }
+    .copy { margin:clamp(44px,9vw,90px) 0 clamp(36px,7vw,64px); }
+    h1 { margin:0; max-width:840px; font-size:clamp(2.5rem,8.5vw,7.5rem); font-weight:700; line-height:.88; letter-spacing:-.09em; text-transform:lowercase; text-wrap:balance; }
+    h1 span { display:block; color:var(--acid); text-shadow:2px 0 0 rgba(255,64,88,.6), -2px 0 0 rgba(91,161,255,.25); animation:glitch 5s infinite steps(1,end); }
+    .sub { max-width:560px; margin:28px 0 0; color:var(--ash); font-size:clamp(.78rem,1.6vw,.98rem); line-height:1.9; }
+    .sub b { color:var(--ink); font-weight:500; }
+    .footer { display:flex; justify-content:space-between; gap:20px; padding-top:19px; border-top:1px solid var(--line); color:#67716d; font-size:10px; letter-spacing:.09em; text-transform:uppercase; }
+    .cursor { display:inline-block; width:.58em; height:1em; vertical-align:-.13em; background:var(--acid); margin-left:.15em; animation:blink .85s steps(2,end) infinite; }
+    .coordinates { position:fixed; bottom:22px; left:26px; color:rgba(182,255,103,.42); font-size:10px; letter-spacing:.08em; }
+    .mark { position:fixed; top:22px; right:26px; color:rgba(225,232,229,.42); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    @keyframes pulse { 50% { opacity:.25; } }
+    @keyframes blink { 50% { opacity:0; } }
+    @keyframes glitch { 0%,92%,100% { transform:translate(0); clip-path:none; } 93% { transform:translate(3px,-1px); clip-path:polygon(0 19%,100% 19%,100% 47%,0 47%); } 95% { transform:translate(-3px,1px); clip-path:polygon(0 54%,100% 54%,100% 82%,0 82%); } 97% { transform:translate(1px,0); } }
+    @media (max-width:540px) { main { padding:18px; } .terminal { padding:29px 24px; } .status,.footer { font-size:9px; } .footer span:last-child { display:none; } .coordinates,.mark { font-size:8px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
+  </style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div><div class="scanlines" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+  <div class="mark">terracasa.cc // node 00</div>
+  <main>
+    <section class="terminal" aria-labelledby="warning">
+      <div class="status"><span><i class="led"></i>unrecognized presence</span><span>status: denied</span></div>
+      <div class="copy">
+        <h1 id="warning">you're not<br><span>supposed to be here.</span></h1>
+        <p class="sub">This is not a public doorway. <b>Terracasa</b> is still listening, and it has already noticed you.</p>
+      </div>
+      <div class="footer"><span>return to wherever you came from<span class="cursor" aria-hidden="true"></span></span><span>signal retained // 00:00:00</span></div>
+    </section>
+  </main>
+  <div class="coordinates" id="coordinates">46.0000° N // 0.0000° E</div>
+  <script>
+    const c = document.getElementById('coordinates');
+    const jitter = () => { c.textContent = `${(Math.random()*180-90).toFixed(4)}° ${Math.random() > .5 ? 'N' : 'S'} // ${(Math.random()*360-180).toFixed(4)}° ${Math.random() > .5 ? 'E' : 'W'}`; };
+    setInterval(jitter, 6200);
+  </script>
+</body>
+</html>
